@@ -42,6 +42,7 @@
 
       html {
         scroll-behavior: smooth;
+        overflow-x: clip;
       }
 
       body {
@@ -54,6 +55,7 @@
         letter-spacing: -0.01em;
         -webkit-font-smoothing: antialiased;
         text-rendering: optimizeLegibility;
+        overflow-x: clip;
       }
 
       button,
@@ -70,6 +72,8 @@
         background: #f1f3f6;
         padding: 2px 6px;
         color: var(--ink);
+        overflow-wrap: break-word;
+        word-break: break-word;
       }
 
       .sheet {
@@ -77,6 +81,7 @@
         margin: 0 auto;
         background: var(--paper);
         padding: 6px;
+        overflow-x: clip;
       }
 
       /* ---------------- Hero (Halaman 1) ---------------- */
@@ -97,6 +102,7 @@
         height: 100%;
         display: block;
         cursor: crosshair;
+        touch-action: pan-y;
       }
 
       .hero-nav {
@@ -1370,6 +1376,20 @@
         padding: clamp(28px, 3.6vw, 52px);
       }
 
+      .night-band::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(10, 16, 30, 0.42) 0%,
+          rgba(10, 16, 30, 0.18) 46%,
+          rgba(10, 16, 30, 0.62) 100%
+        );
+        pointer-events: none;
+        z-index: 1;
+      }
+
       .night-headline {
         position: relative;
         z-index: 2;
@@ -1600,6 +1620,12 @@
           padding: 0 22px;
         }
 
+        .proof-text {
+          white-space: normal;
+          text-align: center;
+          font-size: 14.5px;
+        }
+
         .identity-strip {
           grid-template-columns: 1fr;
         }
@@ -1641,21 +1667,393 @@
         }
       }
 
-      @media (max-width: 480px) {
-        .feature-grid,
+      @media (max-width: 640px) {
+        .sheet {
+          padding: 4px;
+        }
+
+        .hero {
+          height: clamp(390px, 64svh, 480px);
+        }
+
+        .hero-nav {
+          top: 10px;
+          left: 10px;
+          right: 10px;
+          gap: 8px;
+        }
+
+        .brand-box {
+          width: auto;
+          flex: 1 1 auto;
+          min-width: 0;
+          max-width: none;
+          height: 44px;
+          padding: 0 3px 0 11px;
+        }
+
+        .brand-link {
+          font-size: 15.5px;
+          gap: 7px;
+          min-width: 0;
+          overflow: hidden;
+        }
+
+        .brand-link svg {
+          width: 15px;
+          height: 15px;
+          flex-shrink: 0;
+        }
+
+        .brand-link span {
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+
+        .menu-btn {
+          width: 38px;
+          height: 38px;
+        }
+
+        .nav-drawer {
+          width: min(320px, calc(100vw - 28px));
+          max-height: 75svh;
+          overflow-y: auto;
+        }
+
+        .cta-blue {
+          height: 44px;
+          padding: 0 14px;
+          font-size: 14px;
+          flex-shrink: 0;
+        }
+
+        .tear-hint {
+          bottom: 12px;
+          font-size: 10px;
+          letter-spacing: 0.1em;
+          max-width: calc(100% - 24px);
+          text-align: center;
+        }
+
+        .intro {
+          padding: 38px 14px 32px;
+        }
+
+        .proof-row {
+          gap: 0;
+          margin-bottom: 18px;
+        }
+
+        .proof-row::before,
+        .proof-row::after,
+        .proof-divider {
+          display: none;
+        }
+
+        .proof-inner {
+          flex-direction: column;
+          gap: 8px;
+          max-width: 100%;
+        }
+
+        .proof-text {
+          white-space: normal;
+          font-size: 13.5px;
+          line-height: 1.4;
+          text-align: center;
+          max-width: 30ch;
+        }
+
+        .intro-headline {
+          font-size: clamp(31px, 8.6vw, 44px);
+          line-height: 1.02;
+          letter-spacing: -0.035em;
+          margin-bottom: 14px;
+        }
+
+        .intro-sub {
+          font-size: 16px;
+          line-height: 1.4;
+          margin-bottom: 10px;
+        }
+
+        .intro-desc {
+          font-size: 14.5px;
+          line-height: 1.55;
+          margin-bottom: 22px;
+        }
+
+        .identity-cell {
+          padding: 13px 15px;
+        }
+
+        .identity-value {
+          font-size: 14.5px;
+        }
+
+        .logo-cell {
+          width: 152px;
+          height: 56px;
+        }
+
+        .features {
+          padding: 38px 14px 28px;
+          gap: 24px;
+        }
+
+        .tab-bar {
+          height: auto;
+          grid-template-columns: repeat(2, 1fr);
+          gap: 4px;
+          padding: 5px;
+          margin-bottom: 22px;
+        }
+
+        .tab-slab,
+        .tab-progress {
+          display: none;
+        }
+
+        .tab-btn {
+          padding: 10px 8px;
+          font-size: 13px;
+          white-space: normal;
+          line-height: 1.25;
+          text-align: center;
+          min-height: 42px;
+        }
+
+        .tab-btn.is-active {
+          background: #ffffff;
+          color: var(--ink);
+        }
+
+        .feature-heading {
+          font-size: clamp(28px, 7.6vw, 36px);
+          max-width: none;
+          margin-bottom: 12px;
+        }
+
+        .feature-desc {
+          font-size: 15px;
+          line-height: 1.52;
+          margin-bottom: 24px;
+        }
+
+        .feature-grid {
+          grid-template-columns: 1fr;
+          gap: 18px;
+        }
+
+        .features-right {
+          min-height: 280px;
+        }
+
+        .chart-card {
+          top: 12px;
+          right: 12px;
+          width: min(72%, 260px);
+          padding: 6px;
+        }
+
+        .chart-panel {
+          padding: 12px 10px 9px;
+        }
+
+        .chart-plot {
+          height: 110px;
+          gap: 5px;
+        }
+
+        .chart-days {
+          gap: 5px;
+          font-size: 10px;
+          margin-top: 6px;
+        }
+
+        .chart-tag {
+          font-size: 10px;
+          padding: 3px 7px;
+        }
+
+        .concepts-band {
+          padding: 0 14px 40px;
+        }
+
+        .matrix-col {
+          padding: 20px 14px;
+          min-width: 0;
+        }
+
+        .matrix-heading {
+          font-size: 18px;
+        }
+
+        .numbered-list li {
+          grid-template-columns: 24px 1fr;
+          gap: 10px;
+          font-size: 14.5px;
+        }
+
+        .page-section {
+          padding: 40px 14px;
+        }
+
+        .page-title {
+          font-size: clamp(28px, 7.5vw, 36px);
+          line-height: 1.08;
+          margin-bottom: 12px;
+        }
+
+        .page-lead {
+          font-size: 15px;
+          margin-bottom: 24px;
+        }
+
+        .chapter-filter {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          width: 100%;
+          margin-bottom: 20px;
+        }
+
+        .filter-btn {
+          padding: 10px 6px;
+          font-size: 13px;
+          text-align: center;
+        }
+
+        .chapters-wrap {
+          gap: 20px;
+        }
+
+        .chapter-block {
+          padding: 18px 14px;
+          min-width: 0;
+        }
+
+        .chapter-header {
+          padding-bottom: 14px;
+          margin-bottom: 18px;
+        }
+
+        .chapter-title {
+          font-size: 22px;
+        }
+
+        .step-list {
+          padding-left: 18px;
+          font-size: 14.5px;
+          gap: 8px;
+        }
+
         .metadata-grid,
         .tips-row {
           grid-template-columns: 1fr;
         }
 
-        .chart-card {
-          width: 66%;
+        .citation-layout {
+          gap: 20px;
+        }
+
+        .apa-simulator,
+        .practice-card {
+          padding: 18px 14px;
+          min-width: 0;
+        }
+
+        .apa-tabs {
+          gap: 6px;
+        }
+
+        .apa-btn {
+          flex: 1 1 auto;
+          text-align: center;
+          padding: 9px 10px;
+          font-size: 13px;
+        }
+
+        .citation-preview {
+          padding: 14px;
+        }
+
+        .citation-sample-text {
+          font-size: 14.5px;
+        }
+
+        .bib-example {
+          padding: 14px;
+          font-size: 13.5px;
+        }
+
+        .practice-head {
+          flex-wrap: wrap;
+        }
+
+        .check-item {
+          padding: 12px;
+          font-size: 14px;
+          gap: 10px;
+          min-height: 44px;
+        }
+
+        .quiz-topbar {
+          padding: 14px;
+          gap: 10px;
+        }
+
+        .quiz-score {
+          font-size: 14px;
+        }
+
+        .quiz-card {
+          padding: 16px 14px;
+          min-width: 0;
+        }
+
+        .quiz-q {
+          font-size: 15.5px;
+        }
+
+        .quiz-opt {
+          padding: 11px 12px;
+          font-size: 14px;
+          min-height: 46px;
+        }
+
+        .night-band {
+          padding: 24px 16px;
+          min-height: 340px;
+          gap: 28px;
+        }
+
+        .night-headline {
+          font-size: clamp(29px, 8vw, 38px);
+        }
+
+        .night-sub {
+          font-size: 14.5px;
+        }
+
+        .cta-white {
+          width: 100%;
+          height: 46px;
+          padding: 0 20px;
+          font-size: 15px;
         }
 
         .site-footer {
+          padding: 16px 14px;
+          font-size: 13px;
           flex-direction: column;
           align-items: flex-start;
           gap: 8px;
+        }
+
+        .footer-links {
+          flex-wrap: wrap;
         }
       }
 
