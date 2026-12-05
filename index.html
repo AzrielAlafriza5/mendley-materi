@@ -1454,6 +1454,54 @@
         color: #ffffff;
       }
 
+      .creator-band {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        padding: clamp(24px, 3vw, 36px) clamp(16px, 2.4vw, 34px);
+        border-bottom: 1px solid var(--hairline);
+        background: var(--soft-bg);
+      }
+
+      .creator-photo {
+        width: 88px;
+        height: 88px;
+        object-fit: cover;
+        object-position: center 22%;
+        border: 1px solid var(--hairline);
+        background: #e9ecf1;
+        flex-shrink: 0;
+        display: block;
+      }
+
+      .creator-meta {
+        min-width: 0;
+      }
+
+      .creator-kicker {
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--blue);
+        margin: 0 0 4px;
+      }
+
+      .creator-name {
+        font-family: "Newsreader", "Iowan Old Style", Georgia, serif;
+        font-weight: 340;
+        font-size: clamp(22px, 2vw, 28px);
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+        margin: 0 0 4px;
+      }
+
+      .creator-role {
+        font-size: 14px;
+        color: var(--muted);
+        margin: 0;
+        line-height: 1.45;
+      }
+
       .site-footer {
         display: flex;
         align-items: center;
@@ -2044,6 +2092,17 @@
           font-size: 15px;
         }
 
+        .creator-band {
+          padding: 20px 14px;
+          gap: 16px;
+          align-items: flex-start;
+        }
+
+        .creator-photo {
+          width: 72px;
+          height: 72px;
+        }
+
         .site-footer {
           padding: 16px 14px;
           font-size: 13px;
@@ -2055,6 +2114,24 @@
         .footer-links {
           flex-wrap: wrap;
         }
+      }
+
+      .scroll-text {
+        opacity: 0;
+        transform: translate3d(0, 20px, 0);
+        filter: blur(3px);
+        transition:
+          opacity 0.68s var(--ease),
+          transform 0.68s var(--ease),
+          filter 0.68s var(--ease);
+        transition-delay: var(--stagger, 0ms);
+        will-change: opacity, transform;
+      }
+
+      .scroll-text.is-inview {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+        filter: blur(0);
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -2072,9 +2149,11 @@
         }
 
         .avatar,
-        .reveal-up {
+        .reveal-up,
+        .scroll-text {
           opacity: 1 !important;
           transform: none !important;
+          filter: none !important;
         }
       }
     </style>
@@ -2697,6 +2776,22 @@
         </div>
       </section>
 
+      <!-- PEMBUAT WEB -->
+      <section class="creator-band" aria-label="Pembuat Website">
+        <img
+          class="creator-photo"
+          src="/assets/aistudio/image_e96259c1.png"
+          alt="Foto Azril Al Avriza — Pembuat Web dan Pemateri Pelatihan Mendeley UNUGIRI Bojonegoro"
+        />
+        <div class="creator-meta">
+          <p class="creator-kicker">Pembuat Web &amp; Pemateri Pelatihan</p>
+          <h3 class="creator-name">Azril Al Avriza</h3>
+          <p class="creator-role">
+            Program IT · Universitas Nahdlatul Ulama Sunan Giri (UNUGIRI) Bojonegoro — Penyusun materi dan pengembang modul pembelajaran interaktif Mengenal dan Menggunakan Mendeley.
+          </p>
+        </div>
+      </section>
+
       <!-- FOOTER -->
       <footer class="site-footer">
         <span>© 2026 Pelatihan Keterampilan Akademik · Program IT UNUGIRI Bojonegoro</span>
@@ -3237,6 +3332,100 @@
             quizList.appendChild(card);
           });
           updateQuizSummary();
+          if (typeof registerScrollTexts === "function") {
+            registerScrollTexts(quizList);
+          }
+        }
+
+        /* ---------------- Animasi Teks Saat Menggulir Kebawah ---------------- */
+        const SCROLL_TEXT_SELECTOR = [
+          "#intro .proof-text",
+          "#intro .intro-sub",
+          "#intro .intro-desc",
+          "#intro .identity-cell",
+          "#halaman-2 .page-kicker",
+          "#halaman-2 .feature-item",
+          ".concepts-band .matrix-heading",
+          ".concepts-band .matrix-col > p",
+          ".concepts-band .numbered-list > li",
+          ".concepts-band .solution-box",
+          "#halaman-3 .page-kicker",
+          "#halaman-3 .page-title",
+          "#halaman-3 .page-lead",
+          "#halaman-3 .chapter-filter",
+          "#halaman-3 .chapter-title",
+          "#halaman-3 .chapter-tag",
+          "#halaman-3 .sub-block-title",
+          "#halaman-3 .step-list > li",
+          "#halaman-3 .meta-cell",
+          "#halaman-3 .tip-card",
+          "#halaman-4 .page-kicker",
+          "#halaman-4 .page-title",
+          "#halaman-4 .page-lead",
+          "#halaman-4 .sub-block-title",
+          "#halaman-4 .apa-simulator > p",
+          "#halaman-4 .apa-tabs",
+          "#halaman-4 .citation-preview",
+          "#halaman-4 .bib-example",
+          "#halaman-4 .step-list > li",
+          "#halaman-4 .practice-head",
+          "#halaman-4 .practice-card > p",
+          "#halaman-4 .check-item",
+          "#halaman-5 .page-kicker",
+          "#halaman-5 .page-title",
+          "#halaman-5 .page-lead",
+          "#halaman-5 .quiz-topbar",
+          "#halaman-5 .quiz-q",
+          "#halaman-5 .quiz-opt",
+          "#halaman-6 .night-sub",
+          "#halaman-6 .cta-white",
+          ".creator-band .creator-kicker",
+          ".creator-band .creator-name",
+          ".creator-band .creator-role",
+          ".site-footer > span",
+          ".site-footer .footer-links",
+        ].join(", ");
+
+        const textScrollObserver = !reducedMotion
+          ? new IntersectionObserver(
+              (entries) => {
+                entries.forEach((entry) => {
+                  if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
+                    const el = entry.target;
+                    el.classList.add("is-inview");
+                    textScrollObserver.unobserve(el);
+                    el.addEventListener(
+                      "transitionend",
+                      (ev) => {
+                        if (ev.target === el && ev.propertyName === "opacity") {
+                          el.classList.remove("scroll-text", "is-inview");
+                          el.style.removeProperty("--stagger");
+                        }
+                      },
+                      { once: true }
+                    );
+                  }
+                });
+              },
+              { threshold: 0.06, rootMargin: "0px 0px -16px 0px" }
+            )
+          : null;
+
+        function registerScrollTexts(rootEl) {
+          if (!textScrollObserver) return;
+          const scope = rootEl || document;
+          const nodes = scope.querySelectorAll(SCROLL_TEXT_SELECTOR);
+          const groupCounters = new WeakMap();
+
+          nodes.forEach((el) => {
+            if (el.classList.contains("scroll-text")) return;
+            const parent = el.parentElement || document.body;
+            const idx = groupCounters.get(parent) || 0;
+            groupCounters.set(parent, idx + 1);
+            el.style.setProperty("--stagger", Math.min(idx * 45, 225) + "ms");
+            el.classList.add("scroll-text");
+            textScrollObserver.observe(el);
+          });
         }
 
         if (quizReset) {
@@ -3246,6 +3435,7 @@
           });
         }
         renderQuiz();
+        registerScrollTexts(document);
 
         /* ---------------- WebGL Torn-Paper Shader ---------------- */
         const VERT_SRC = `
