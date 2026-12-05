@@ -1,0 +1,6 @@
+{
+  "name": "Mengenal dan Menggunakan Mendeley — UNUGIRI Bojonegoro",
+  "description": "Website materi pembelajaran interaktif Pelatihan Keterampilan Akademik Program IT UNUGIRI Bojonegoro oleh Azril Al Avriza.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
